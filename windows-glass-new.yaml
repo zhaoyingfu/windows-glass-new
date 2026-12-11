@@ -1,25 +1,31 @@
-theme: ''
 styleConstants:
   - Translucent=<WindhawkBlur BlurAmount="15" TintColor="#10808080"/>
   - Glass=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.7" />
   - Frosted=<WindhawkBlur BlurAmount="20" TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.7" />
   - Acrylic=<WindhawkBlur BlurAmount="30" TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.8" />
-  - Background=$Glass
-  - BorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50808080" Offset="0.0" /><GradientStop Color="#30404040" Offset="0.25" /><GradientStop Color="#40808080" Offset="1" /></LinearGradientBrush>
+  - // 玻璃材质三级：任务栏最透，弹层次之，小元素最实
+  - GlassTaskbar=<WindhawkBlur BlurAmount="20" TintColor="{ThemeResource SystemChromeDarkColor}" TintOpacity="0.15"/>
+  - GlassPopup=<WindhawkBlur BlurAmount="25" TintColor="{ThemeResource SystemChromeDarkColor}" TintOpacity="0.45"/>
+  - GlassElement=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource SystemChromeDarkColor}" TintOpacity="0.25"/>
+  - // 共享棱线：上下亮、中段暗，垂直渐变保证左右两段接缝不错位
+  - GlowBorder=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#A0FFFFFF" Offset="0.0" /><GradientStop Color="#35FFFFFF" Offset="0.25" /><GradientStop Color="#A0FFFFFF" Offset="1" /></LinearGradientBrush>
+  - GlowBorderSoft=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#60FFFFFF" Offset="0.0" /><GradientStop Color="#20FFFFFF" Offset="0.3" /><GradientStop Color="#60FFFFFF" Offset="1" /></LinearGradientBrush>
+  - Background=$GlassPopup
+  - BorderBrush=$GlowBorder
   - BorderBrush2=<WindhawkBlur BlurAmount="10" TintColor="#909090" TintOpacity="0.2"/>
-  - ElementBG=<SolidColorBrush Color="{ThemeResource SystemChromeLowColor}" Opacity="0.3" />
-  - ElementBorderThickness=0.3,0.3,0.3,1
-  - ElementBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50808080" Offset="1" /><GradientStop Color="#50606060" Offset="0.15" /></LinearGradientBrush>
-  - ElementCornerRadius=12
+  - ElementBG=$GlassElement
+  - ElementBorderThickness=1
+  - ElementBorderBrush=$GlowBorderSoft
+  - ElementCornerRadius=8
   - ElementSysColor=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="1" />
   - ElementSysColor2=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight2}" Opacity="1" />
   - ElementSysColor3=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight3}" Opacity="1" />
   - ElementSysColor4=<SolidColorBrush Color="{ThemeResource SystemAccentColorDark1}" Opacity="1" />
-  - BorderThickness=0.5,1,0.5,1
-  - CornerRadius=25
-  - TaskbarCornerRadius=10
-  - TaskbarBackground=<WindhawkBlur BlurAmount="20" TintColor="{ThemeResource SystemChromeDarkColor}" TintOpacity="0.15"/>
-  - TaskbarBorder=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#A0FFFFFF" Offset="0.0" /><GradientStop Color="#35FFFFFF" Offset="0.25" /><GradientStop Color="#A0FFFFFF" Offset="1" /></LinearGradientBrush>
+  - BorderThickness=1
+  - CornerRadius=10
+  - TaskbarCornerRadius=$CornerRadius
+  - TaskbarBackground=$GlassTaskbar
+  - TaskbarBorder=$GlowBorder
   - TrayPadding=2,4,2,4
   - Height=70
   - TaskbarFrameMaxWidth=1895
@@ -73,7 +79,7 @@ controlStyles:
       - Background:=Transparent
       - CornerRadius=0
       - BorderThickness=0,0,1,0
-      - BorderBrush:=#20808080
+      - BorderBrush:=#25FFFFFF
       - Padding=2,0,5,0
       - MaxWidth:=200
   - target: SystemTray.SystemTrayFrame
@@ -91,35 +97,40 @@ controlStyles:
       - BorderThickness=0,1,1,1
       - BackgroundSizing=InnerBorderEdge
       - CornerRadius=0,$TaskbarCornerRadius,$TaskbarCornerRadius,0
-  - target: :root > ScrollViewer > ScrollContentPresenter > Border > Grid
+  - target: ':root > ScrollViewer > ScrollContentPresenter > Border > Grid'
     styles:
       - ColumnDefinitions:=<ColumnDefinitionCollection><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></ColumnDefinitionCollection>
   - target: SystemTray.ChevronIconView
     styles:
       - Padding=6,0,6,0
-      - CornerRadius=8
+      - CornerRadius=$ElementCornerRadius
       - Margin=2,0,0,0
   - target: SystemTray.NotifyIconView#NotifyItemIcon
     styles:
       - Padding=6,0,6,0
-      - CornerRadius=8
+      - CornerRadius=$ElementCornerRadius
       - Margin=2,0,0,0
   - target: SystemTray.OmniButton
     styles:
       - Padding=6,0,6,0
-      - CornerRadius=8
+      - CornerRadius=$ElementCornerRadius
       - Margin=2,0,0,0
   - target: SystemTray.CopilotIcon
     styles:
       - Padding=6,0,6,0
+      - CornerRadius=$ElementCornerRadius
       - Margin=2,0,0,0
+  - target: SystemTray.NotifyIconView > Grid#ContainerGrid > Border#BackgroundBorder
+    styles:
+      - CornerRadius=$ElementCornerRadius
   - target: SystemTray.OmniButton#NotificationCenterButton > Grid > ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter > SystemTray.IconView#SystemTrayIcon > Grid
     styles:
       - Padding=$TrayPadding
+      - CornerRadius=$ElementCornerRadius
   - target: SystemTray.IconView#SystemTrayIcon > Grid#ContainerGrid > ContentPresenter#ContentPresenter > Grid#ContentGrid > SystemTray.TextIconContent > Grid#ContainerGrid
     styles:
       - Padding=10
-      - CornerRadius=10
+      - CornerRadius=$ElementCornerRadius
   - target: SystemTray.StackListView#IconStack > ItemsPresenter > StackPanel > ContentPresenter > SystemTray.IconView#SystemTrayIcon
     styles:
       - Padding=0
@@ -151,10 +162,11 @@ controlStyles:
       - Text=
   - target: Windows.UI.Xaml.Controls.Grid#ConfirmatorMainGrid
     styles:
-      - CornerRadius=22
+      - CornerRadius=$CornerRadius
       - BorderThickness=$BorderThickness
       - BorderBrush:=$BorderBrush
       - Background:=$Background
+      - BackgroundSizing=InnerBorderEdge
   - target: TextBlock#SearchBoxTextBlock, ComposerTaskbarUX.SystemComposerEntryButton > * > TextBlock#PlaceholderTextBlock
     styles:
       - Text=Search
@@ -166,6 +178,7 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.Button
     styles:
       - BorderThickness=$BorderThickness
+      - CornerRadius=$ElementCornerRadius
   - target: WindowsInternal.ComposableShell.Experiences.Switcher.AltTab > Windows.UI.Xaml.Controls.Grid#ModalRootGrid > Windows.UI.Xaml.Controls.Border#BackgroundElement
     styles:
       - BorderThickness=0
@@ -176,40 +189,89 @@ controlStyles:
       - Background:=$Background
       - BorderThickness=$BorderThickness
       - BorderBrush:=$BorderBrush
+      - BackgroundSizing=InnerBorderEdge
       - CornerRadius=$CornerRadius
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.SwitchItemListViewItem > Grid > Border
+    styles:
+      - CornerRadius=$ElementCornerRadius
+      - BorderThickness=0
+      - Background:=Transparent
   - target: WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopBarElement#VirtualDesktopBar > Grid > Border
     styles:
       - BorderThickness=$BorderThickness
       - BorderBrush:=$BorderBrush
       - Background:=$Background
+      - BackgroundSizing=InnerBorderEdge
       - CornerRadius=$CornerRadius
   - target: WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopBarElement#VirtualDesktopBar
     styles:
       - Width=Auto
       - Visibility=Visible
       - HorizontalAlignment=1
+  - target: Border#VirtualDesktopBarBackground
+    styles:
+      - Background:=$Background
+      - BorderBrush:=$BorderBrush
+      - BorderThickness=$BorderThickness
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=$CornerRadius
+      - Margin=0,0,0,-3
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopBarElement > Windows.UI.Xaml.Controls.Grid#GridElement > Windows.UI.Xaml.Controls.Border#VirtualDesktopSwitcherBackground
+    styles:
+      - Background:=$Background
+      - BorderBrush:=$BorderBrush
+      - BorderThickness=$BorderThickness
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=$CornerRadius
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopElementThemed > Windows.UI.Xaml.Controls.Grid#MainGrid > Windows.UI.Xaml.Controls.Border#MainBorder
+    styles:
+      - Background:=$Background
+      - BorderBrush:=$BorderBrush
+      - BorderThickness=$BorderThickness
+      - CornerRadius=$ElementCornerRadius
+      - Margin=0,0,0,0
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopElementThemed > Windows.UI.Xaml.Controls.Grid#MainGrid > Windows.UI.Xaml.Controls.Border#BorderHighlight
+    styles:
+      - CornerRadius=$ElementCornerRadius
+      - Visibility=Visible
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopElementThemed > Windows.UI.Xaml.Controls.Grid#MainGrid > Windows.UI.Xaml.Controls.Border#ActiveDesktopPill
+    styles:
+      - CornerRadius=$ElementCornerRadius
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.NewVirtualDesktopElementThemed#NewVirtualDesktopButtonThemed > Windows.UI.Xaml.Controls.Grid#MainGrid > Windows.UI.Xaml.Controls.Border#MainBorder
+    styles:
+      - CornerRadius=$ElementCornerRadius
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.NewVirtualDesktopElementThemed#NewVirtualDesktopButtonThemed > Windows.UI.Xaml.Controls.Grid#MainGrid > Windows.UI.Xaml.Controls.Border#BorderHighlight
+    styles:
+      - CornerRadius=$ElementCornerRadius
+      - Visibility=Visible
   - target: Windows.UI.Xaml.Controls.Border#BackgroundDimmingLayer
     styles:
       - Background:=Transparent
   - target: Taskbar.TaskListButton#TaskListButton
     styles:
-      - CornerRadius=10
+      - CornerRadius=$ElementCornerRadius
+  - target: Taskbar.TaskItemThumbnailView > Grid@CommonStates > Border#BackgroundBorder
+    styles:
+      - CornerRadius:=$ElementCornerRadius
   - target: Windows.UI.Xaml.Controls.Border#SnapBarBorder
     styles:
       - Background:=$Background
       - BorderBrush:=$BorderBrush
-      - CornerRadius=$CornerRadius
       - BorderThickness=$BorderThickness
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=$CornerRadius
       - RenderTransform:=<TranslateTransform X="0" Y="10" />
       - Margin=0,0,0,-10
   - target: Windows.UI.Xaml.Controls.Border#SnapPickerBorder
     styles:
       - Background:=$Background
       - BorderBrush:=$BorderBrush
-      - CornerRadius=$CornerRadius
       - BorderThickness=$BorderThickness
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=$CornerRadius
   - target: Windows.UI.Xaml.Controls.Border#SearchPillBackgroundElement
     styles:
+      - Background:=$ElementBG
       - BorderBrush:=$ElementBorderBrush
       - CornerRadius=$ElementCornerRadius
       - BorderThickness=$ElementBorderThickness
@@ -217,30 +279,40 @@ controlStyles:
       - Width=Auto
   - target: ComposerTaskbarUX.SystemComposerEntryButton > Grid#ContainerGrid > Grid#PillWidthDriver > Border#PillChrome
     styles:
+      - Background:=$ElementBG
       - BorderBrush:=$ElementBorderBrush
       - CornerRadius=$ElementCornerRadius
       - BorderThickness=$ElementBorderThickness
+  - target: SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Controls.Border#BackgroundElement, SearchUx.SearchUI.SearchIconButton > SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel > Windows.UI.Xaml.Controls.Border#BackgroundElement, ComposerTaskbarUX.SystemComposerEntryButton > Grid > * > Grid#RootPanel > Border#BackgroundElement
+    styles:
+      - CornerRadius:=$ElementCornerRadius
+      - Padding=$TrayPadding
+  - target: Border#TaskbarSearchBackground
+    styles:
+      - Background:=$Background
+      - BorderBrush:=$BorderBrush
+      - BorderThickness=$BorderThickness
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=$CornerRadius
   - target: Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel
     styles:
       - RenderTransform:=<TranslateTransform X="0" Y="0" />
+      - Padding=1.5,4,1.5,4
   - target: Windows.UI.Xaml.Controls.ToolTip > Windows.UI.Xaml.Controls.ContentPresenter#LayoutRoot
     styles:
       - Background:=$Background
       - BorderBrush:=$BorderBrush
       - BorderThickness:=$BorderThickness
-      - CornerRadius=12
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=$ElementCornerRadius
   - target: SearchUx.SearchUI.SearchButtonControl, ComposerTaskbarUX.SystemComposerEntryButton
     styles:
       - MaxWidth:=300
       - MinWidth:=10
       - Width=Auto
       - Margin=0
-  - target: WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopBarElement > Windows.UI.Xaml.Controls.Grid#GridElement > Windows.UI.Xaml.Controls.Border#VirtualDesktopSwitcherBackground
-    styles:
-      - Background:=$Background
-      - BorderBrush:=$BorderBrush
-      - BorderThickness=$BorderThickness
-      - CornerRadius=$CornerRadius
+      - Padding=$TrayPadding
+      - CornerRadius=$ElementCornerRadius
   - target: Windows.UI.Xaml.Shapes.Rectangle#BackgroundFill
     styles:
       - Fill:=$Background
@@ -249,19 +321,35 @@ controlStyles:
       - Background:=$Background
       - BorderBrush:=$BorderBrush
       - BorderThickness=$BorderThickness
+      - BackgroundSizing=InnerBorderEdge
       - CornerRadius=$CornerRadius
   - target: Windows.UI.Xaml.Controls.MenuFlyoutPresenter > Windows.UI.Xaml.Controls.Border
     styles:
       - Background:=$Background
       - BorderBrush:=$BorderBrush
       - BorderThickness=$BorderThickness
+      - BackgroundSizing=InnerBorderEdge
       - CornerRadius=$CornerRadius
   - target: Windows.UI.Xaml.Controls.Grid#HoverFlyoutGrid > Windows.UI.Xaml.Controls.Border#HoverFlyoutBackground
     styles:
-      - Background:=Transparent
+      - Background:=$Background
+      - BorderBrush:=$BorderBrush
+      - BorderThickness=$BorderThickness
+      - BackgroundSizing=InnerBorderEdge
+      - CornerRadius=$CornerRadius
+  - target: Taskbar.TaskbarBackground#HoverFlyoutBackgroundControl > Grid > Rectangle#BackgroundFill
+    styles:
+      - Fill:=Transparent
+  - target: WindowsInternal.ComposableShell.Experiences.TextInput.Common.InputSwitcher > ContentControl > ContentPresenter > Grid
+    styles:
+      - Background:=$Background
       - BorderBrush:=$BorderBrush
       - BorderThickness=$BorderThickness
       - CornerRadius=$CornerRadius
+  - target: WindowsInternal.ComposableShell.Experiences.TextInput.Common.InputSwitcher > ContentControl > ContentPresenter > Grid > Grid
+    styles:
+      - Background:=Transparent
+      - BorderBrush:=Transparent
   - target: Taskbar.TaskbarExtensionElement > ContentPresenter > SystemTray.SystemTrayFrame
     styles:
       - ActualWidth=>TrayInFrameWidth
@@ -279,7 +367,3 @@ controlStyles:
   - target: :root > ScrollViewer > ScrollContentPresenter > Border
     styles:
       - ActualWidth=>containerGridWidth
-themeResourceVariables:
-  - ''
-clickThroughTaskbar: true
-xamlDiagnosticsHandling: ''
