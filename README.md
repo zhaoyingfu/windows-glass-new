@@ -1,6 +1,7 @@
-# Wind Glass — Windows 11 毛玻璃悬浮 Dock 任务栏主题
+<img width="2314" height="869" alt="alt+tab" src="https://github.com/user-attachments/assets/c8bd7b98-9729-44a8-a200-be87853b3b85" /># Wind Glass — Windows 11 毛玻璃悬浮 Dock 任务栏主题
 
 一个基于 [Windhawk](https://windhawk.net/) 的 [Windows 11 Taskbar Styler](https://windhawk.net/mods/windows-11-taskbar-styler) 模块的自定义主题：把 Windows 11 任务栏变成一个悬浮、圆角、带实时背景模糊的 macOS Dock 风格玻璃任务栏，并统一美化托盘、弹层、Alt+Tab 等相关界面。
+灵感来源于 [WindowGlass theme for Windows 11 Taskbar Style](https://github.com/ramensoftware/windows-11-taskbar-styling-guide/tree/main/Themes/WindowGlass)
 
 <img width="2037" height="194" alt="taskbar" src="https://github.com/user-attachments/assets/1dfc129f-5134-40da-a72f-afeb60ae8f25" />
 
@@ -88,3 +89,4 @@
 
 - [Windhawk](https://windhawk.net/) — Ramen Software
 - [Windows 11 Taskbar Styler](https://windhawk.net/mods/windows-11-taskbar-styler) — m417z
+-  [WindowGlass theme for Windows 11 Taskbar Style](https://github.com/ramensoftware/windows-11-taskbar-styling-guide/tree/main/Themes/WindowGlass)
