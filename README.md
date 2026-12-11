@@ -2,11 +2,13 @@
 
 一个基于 [Windhawk](https://windhawk.net/) 的 [Windows 11 Taskbar Styler](https://windhawk.net/mods/windows-11-taskbar-styler) 模块的自定义主题：把 Windows 11 任务栏变成一个悬浮、圆角、带实时背景模糊的 macOS Dock 风格玻璃任务栏，并统一美化托盘、弹层、Alt+Tab 等相关界面。
 
-![taskbar](E:\Program Files (x86)\beautify\glass-theme\assets\taskbar.png)
+<img width="2037" height="194" alt="taskbar" src="https://github.com/user-attachments/assets/1dfc129f-5134-40da-a72f-afeb60ae8f25" />
 
-![tray](E:\Program Files (x86)\beautify\glass-theme\assets\tray.png)
 
-![alt+tab](E:\Program Files (x86)\beautify\glass-theme\assets\alt+tab.png)
+<img width="463" height="352" alt="tray" src="https://github.com/user-attachments/assets/d53962af-a9cf-4223-a629-678c942d3a1d" />
+
+<img width="2314" height="869" alt="alt+tab" src="https://github.com/user-attachments/assets/ec859074-ac4d-4bae-aa0e-c0c19430a196" />
+
 
 ## 特性
 
